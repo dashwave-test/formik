@@ -433,7 +433,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
           validateFormWithHighPriority(initialValues.current);
         }
       }
-    }
+    }}
   }, [
     enableReinitialize,
     props.initialValues,
@@ -915,6 +915,13 @@ export function useFormik<Values extends FormikValues = FormikValues>({
         onChange: handleChange,
         onBlur: handleBlur,
       };
+
+      // Add aria-invalid attribute with value 'true' when field has an error
+      const error = getIn(state.errors, name);
+      if (error && getIn(state.touched, name)) {
+        field['aria-invalid'] = 'true';
+      }
+
       if (isAnObject) {
         const {
           type,
@@ -942,7 +949,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
       }
       return field;
     },
-    [handleBlur, handleChange, state.values]
+    [handleBlur, handleChange, state.values, state.errors, state.touched]
   );
 
   const dirty = React.useMemo(
