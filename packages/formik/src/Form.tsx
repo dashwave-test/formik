@@ -19,9 +19,27 @@ export const Form = React.forwardRef<HTMLFormElement, FormProps>(
     const { action, ...rest } = props;
     const _action = action ?? '#';
     const { handleReset, handleSubmit } = useFormikContext();
+
+    // Create a custom onSubmit handler that ensures form validation
+    // is triggered the same way for both button clicks and enter key submissions
+    const onSubmit = React.useCallback(
+      (e: React.FormEvent<HTMLFormElement>) => {
+        if (e && e.preventDefault && typeof e.preventDefault === 'function') {
+          e.preventDefault();
+        }
+        
+        if (e && e.stopPropagation && typeof e.stopPropagation === 'function') {
+          e.stopPropagation();
+        }
+        
+        return handleSubmit(e);
+      },
+      [handleSubmit]
+    );
+
     return (
       <form
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         ref={ref}
         onReset={handleReset}
         action={_action}
