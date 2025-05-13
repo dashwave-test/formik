@@ -320,7 +320,14 @@ export interface FieldInputProps<Value> {
   /** Is the field checked? */
   checked?: boolean;
   /** Change event handler */
-  onChange: FormikHandlers['handleChange'];
+  onChange: {
+    /** Classic React change handler, keyed by input name */
+    (e: React.ChangeEvent<any>): void;
+    /** Allows direct value setting with the same type as the field value */
+    (value: Value): void;
+    /** Support for string values */
+    (value: string): void;
+  };
   /** Blur event handler */
   onBlur: FormikHandlers['handleBlur'];
 }
