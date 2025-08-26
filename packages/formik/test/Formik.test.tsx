@@ -893,6 +893,34 @@ describe('<Formik>', () => {
         expect(getProps().status).toEqual(status);
       });
     });
+
+    it('should not submit the form if browser validation fails', () => {
+      const onSubmit = jest.fn();
+      const { getByTestId } = render(
+        <Formik initialValues={{ quantity: 0 }} onSubmit={onSubmit}>
+          {({ handleSubmit, handleChange, values }) => (
+            <form onSubmit={handleSubmit} data-testid="form">
+              <input
+                type="number"
+                name="quantity"
+                step="10"
+                value={values.quantity}
+                onChange={handleChange}
+                data-testid="quantity-input"
+              />
+            </form>
+          )}
+        </Formik>
+      );
+
+      const input = getByTestId('quantity-input');
+      fireEvent.change(input, { target: { value: '12' } });
+
+      const form = getByTestId('form');
+      fireEvent.submit(form);
+
+      expect(onSubmit).not.toHaveBeenCalled();
+    });
   });
 
   describe('FormikComputedProps', () => {

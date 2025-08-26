@@ -806,12 +806,25 @@ export function useFormik<Values extends FormikValues = FormikValues>({
 
   const handleSubmit = useEventCallback(
     (e?: React.FormEvent<HTMLFormElement>) => {
-      if (e && e.preventDefault && isFunction(e.preventDefault)) {
-        e.preventDefault();
-      }
+      if (e) {
+        // This is the key change. We check for validity and if it's invalid,
+        // we do not call preventDefault. This allows the browser to show the
+        // native validation error message.
+        // @ts-ignore
+        if (
+          e.currentTarget &&
+          typeof e.currentTarget.checkValidity === 'function' &&
+          !e.currentTarget.checkValidity()
+        ) {
+          return;
+        }
+        if (e.preventDefault && isFunction(e.preventDefault)) {
+          e.preventDefault();
+        }
 
-      if (e && e.stopPropagation && isFunction(e.stopPropagation)) {
-        e.stopPropagation();
+        if (e.stopPropagation && isFunction(e.stopPropagation)) {
+          e.stopPropagation();
+        }
       }
 
       // Warn if form submission is triggered by a <button> without a
