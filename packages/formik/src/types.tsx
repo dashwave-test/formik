@@ -323,6 +323,7 @@ export interface FieldInputProps<Value> {
   onChange: FormikHandlers['handleChange'];
   /** Blur event handler */
   onBlur: FormikHandlers['handleBlur'];
+  'aria-invalid'?: boolean;
 }
 
 export type FieldValidator = (
