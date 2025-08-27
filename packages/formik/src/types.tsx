@@ -319,10 +319,10 @@ export interface FieldInputProps<Value> {
   multiple?: boolean;
   /** Is the field checked? */
   checked?: boolean;
-  /** Change event handler */
-  onChange: FormikHandlers['handleChange'];
+  /** Change event handler that accepts a value or event */
+  onChange: (e: React.ChangeEvent<any> | Value) => void;
   /** Blur event handler */
-  onBlur: FormikHandlers['handleBlur'];
+  onBlur: (e: React.FocusEvent<any>) => void;
 }
 
 export type FieldValidator = (
