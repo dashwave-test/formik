@@ -908,6 +908,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
         ? (nameOrOptions as FieldConfig<any>).name
         : nameOrOptions;
       const valueState = getIn(state.values, name);
+      const meta = getFieldMeta(name);
 
       const field: FieldInputProps<any> = {
         name,
@@ -915,6 +916,11 @@ export function useFormik<Values extends FormikValues = FormikValues>({
         onChange: handleChange,
         onBlur: handleBlur,
       };
+
+      if (meta.touched && meta.error) {
+        field['aria-invalid'] = true;
+      }
+
       if (isAnObject) {
         const {
           type,
@@ -942,7 +948,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
       }
       return field;
     },
-    [handleBlur, handleChange, state.values]
+    [handleBlur, handleChange, state.values, getFieldMeta]
   );
 
   const dirty = React.useMemo(
